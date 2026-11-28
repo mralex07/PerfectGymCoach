@@ -38,7 +38,7 @@ object AcdmRoutineSeeder {
     const val PROGRAM_B_NAME = "[AI] ACDM Full Body B — Плечі + Руки + Памп v2.3"
 
     // Incrementing forces a clean wipe of old duplicate/corrupted routines & history
-    private const val SEEDER_VERSION = 4
+    private const val SEEDER_VERSION = 5
 
     suspend fun seedAcdmRoutinesIfMissing(database: WorkoutDatabase, context: Context? = null) {
         // 0. Check preference if this seeder version has already cleanly wiped & seeded
@@ -58,9 +58,9 @@ object AcdmRoutineSeeder {
                 db.execSQL("DELETE FROM ExerciseRecord")
                 db.execSQL("DELETE FROM WorkoutExercise")
                 db.execSQL("DELETE FROM WorkoutRecord")
-                db.execSQL("DELETE FROM ProgramExercise")
-                db.execSQL("DELETE FROM WorkoutProgram")
-                db.execSQL("DELETE FROM WorkoutPlan")
+                db.execSQL("DELETE FROM programexercise")
+                db.execSQL("DELETE FROM program")
+                db.execSQL("DELETE FROM plan")
             } catch (e: Exception) {
                 Log.e(TAG, "Error during clean wipe: ", e)
             }
@@ -193,17 +193,32 @@ object AcdmRoutineSeeder {
                 name = PROGRAM_B_NAME
             )
             programBId = database.workoutProgramDao.insert(programB)
-
-            // Insert Program A exercises in order
-            insertProgramExercises(database, programAId, exercisesA) { getExerciseId(it) }
-
-            // Insert Program B exercises in order
-            insertProgramExercises(database, programBId, exercisesB) { getExerciseId(it) }
         } else {
             val existingPrograms = database.workoutProgramDao.getPrograms(plan.planId).first()
             programAId = existingPrograms.find { it.name == PROGRAM_A_NAME }?.programId ?: 0L
             programBId = existingPrograms.find { it.name == PROGRAM_B_NAME }?.programId ?: 0L
+
+            if (programAId == 0L) {
+                val programA = WorkoutProgram(
+                    extPlanId = plan.planId,
+                    orderInWorkoutPlan = 0,
+                    name = PROGRAM_A_NAME
+                )
+                programAId = database.workoutProgramDao.insert(programA)
+            }
+            if (programBId == 0L) {
+                val programB = WorkoutProgram(
+                    extPlanId = plan.planId,
+                    orderInWorkoutPlan = 1,
+                    name = PROGRAM_B_NAME
+                )
+                programBId = database.workoutProgramDao.insert(programB)
+            }
         }
+
+        // 2b. Always ensure Program A and Program B exercises are cleanly populated in order
+        insertProgramExercises(database, programAId, exercisesA) { getExerciseId(it) }
+        insertProgramExercises(database, programBId, exercisesB) { getExerciseId(it) }
 
         // 3. Seed complete November 2026 workout history
         val allHistoricRecords = database.exerciseRecordDao.getAll()
@@ -237,10 +252,12 @@ object AcdmRoutineSeeder {
         specs: List<ProgramExerciseSpec>,
         getExId: suspend (String) -> Long?
     ) {
+        database.programExerciseDao.deleteForProgram(programId)
+
         specs.forEachIndexed { index, spec ->
             val exerciseId = spec.customExerciseId ?: getExId(spec.nameResKey)
             if (exerciseId != null) {
-                database.programExerciseDao.upsert(
+                val peId = database.programExerciseDao.upsert(
                     ProgramExercise(
                         extProgramId = programId,
                         extExerciseId = exerciseId,
@@ -253,6 +270,9 @@ object AcdmRoutineSeeder {
                         setTypes = List(spec.reps.size) { SetType.NORMAL }
                     )
                 )
+                Log.d(TAG, "Program $programId: inserted exercise #${index + 1} (id=$exerciseId, peId=$peId, nameResKey=${spec.nameResKey})")
+            } else {
+                Log.e(TAG, "Program $programId: FAILED to resolve exercise for spec index $index (nameResKey=${spec.nameResKey})")
             }
         }
     }

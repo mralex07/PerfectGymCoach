@@ -64,4 +64,7 @@ interface ProgramExerciseDao {
     @Query("DELETE FROM programexercise WHERE programExerciseId = :programExerciseId")
     suspend fun delete(programExerciseId: Long)
 
+    @Query("DELETE FROM programexercise WHERE extProgramId = :programId")
+    suspend fun deleteForProgram(programId: Long)
+
 }
