@@ -15,8 +15,18 @@ import android.content.Context
 import android.util.Log
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.flow.first
 import java.time.ZonedDateTime
+
+@EntryPoint
+@InstallIn(SingletonComponent::class)
+interface SeederEntryPoint {
+    fun preferenceRepository(): PreferenceRepository
+}
 
 /**
  * Auto-seeder for Oleksiy's ACDM v2.3 training program in Elevate Fitness.
@@ -233,13 +243,26 @@ object AcdmRoutineSeeder {
         // 4. Update preferences: set active plan and save seeded version
         if (context != null && plan != null) {
             try {
-                val pref = PreferenceRepository(context.dataStore, context)
+                val appContext = context.applicationContext ?: context
+                val entryPoint = EntryPointAccessors.fromApplication(appContext, SeederEntryPoint::class.java)
+                val pref = entryPoint.preferenceRepository()
                 pref.setCurrentPlanIfNone(plan.planId, overrideValue = true)
+                Log.i(TAG, "Successfully set active plan to ${plan.planId} in PreferenceRepository")
+            } catch (e: Exception) {
+                Log.w(TAG, "Could not update preferences via EntryPoint: ", e)
+                try {
+                    val pref = PreferenceRepository(context.dataStore, context)
+                    pref.setCurrentPlanIfNone(plan.planId, overrideValue = true)
+                } catch (e2: Exception) {
+                    Log.w(TAG, "Fallback preference update failed: ", e2)
+                }
+            }
+            try {
                 context.dataStore.edit { settings ->
                     settings[intPreferencesKey("acdm_seeder_version")] = SEEDER_VERSION
                 }
             } catch (e: Exception) {
-                Log.w(TAG, "Could not update preferences", e)
+                Log.w(TAG, "Could not update seeder version", e)
             }
         }
 

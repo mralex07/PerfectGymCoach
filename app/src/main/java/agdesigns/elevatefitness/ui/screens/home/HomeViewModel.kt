@@ -2,6 +2,7 @@ package agdesigns.elevatefitness.ui.screens.home
 
 import agdesigns.elevatefitness.data.PhoneWorkoutRepository
 import agdesigns.elevatefitness.data.PreferenceRepository
+import agdesigns.elevatefitness.data.db.AcdmRoutineSeeder
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import agdesigns.elevatefitness.data.Repository
@@ -24,7 +25,7 @@ import java.util.concurrent.CancellationException
 import javax.inject.Inject
 
 data class HomeState(
-    val currentPlan: Long? = 0,
+    val currentPlan: Long? = null,
     val currentProgram: Int? = null,
     val programs: List<WorkoutProgram>? = null,
     val exercisesAndInfo: Map<Long, List<ProgramExerciseAndInfo>> = emptyMap(),
@@ -70,14 +71,14 @@ class HomeViewModel @Inject constructor(
         }
         viewModelScope.launch {
             preferences.getCurrentPlan().collect { currentPlanId ->
-                _state.update { it.copy(currentPlan = currentPlanId) }
                 val currentPlan = currentPlanId?.let { repository.getPlan(it).first() }
                 if (currentPlanId != null && currentPlan != null) {
+                    _state.update { it.copy(currentPlan = currentPlanId) }
                     collectCurrentProgram?.cancel()
                     collectCurrentProgram = this.launch {
-                        repository.getPlan(currentPlanId).collect { currentPlan ->
-                            currentPlan?.let {
-                                _state.update { it.copy(currentProgram = currentPlan.currentProgram) }
+                        repository.getPlan(currentPlanId).collect { planUpdate ->
+                            planUpdate?.let {
+                                _state.update { it.copy(currentProgram = planUpdate.currentProgram) }
                             }
                         }
                     }
@@ -113,13 +114,18 @@ class HomeViewModel @Inject constructor(
                         }
                     }
                 } else {
-                    // current plan is null, very likely means there are no plans in db
-                    // however, if user restores db without preferences plans are there
-                    val plans = repository.getPlans().first()
-                    if (plans.isNotEmpty()) {
-                        val lastPlan = plans.minByOrNull { it.creationDate }
-                        if (lastPlan != null) {
-                            preferences.setCurrentPlanIfNone(lastPlan.planId, overrideValue = false)
+                    // current plan is null or refers to a deleted/invalid plan
+                    _state.update { it.copy(currentPlan = null, programs = null, currentProgram = null) }
+                    // Reactively observe plans so as soon as a plan exists, it is auto-selected!
+                    this.launch {
+                        repository.getPlans().collect { plans ->
+                            if (plans.isNotEmpty()) {
+                                val planToSelect = plans.find { !it.archived && it.name == AcdmRoutineSeeder.PLAN_NAME }
+                                    ?: plans.find { !it.archived }
+                                    ?: plans.first()
+                                preferences.setCurrentPlanIfNone(planToSelect.planId, overrideValue = true)
+                                cancel()
+                            }
                         }
                     }
                 }

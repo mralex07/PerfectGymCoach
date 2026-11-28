@@ -224,11 +224,8 @@ fun SharedTransitionScope.Home(
                 ) { Text(stringResource(R.string.change_workout_plan)) }
                 Spacer(modifier = Modifier.height(8.dp))
             }
-        } else if (state.programs?.isNotEmpty() == true
-            && state.currentProgram != null
-        ) {
-            var currentProgram = state.programs?.getOrNull(state.currentProgram!!)
-            // the check below should not be necessary anymore, the bug was fixed elsewhere
+        } else if (state.programs?.isNotEmpty() == true) {
+            var currentProgram = state.programs?.getOrNull(state.currentProgram ?: 0)
             if (currentProgram == null) {
                 currentProgram = state.programs?.get(0)!!
             }
@@ -686,6 +683,13 @@ fun SharedTransitionScope.Home(
                 item {
                     Spacer(modifier = Modifier.height(fabHeight() + 16.dp))
                 }
+            }
+        } else {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
             }
         }
     }
