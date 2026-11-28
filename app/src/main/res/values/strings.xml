@@ -1155,4 +1155,15 @@
         <item quantity="one">New PR: %2$s</item>
         <item quantity="other">%1$d new PRs: %2$s</item>
     </plurals>
+
+    <!-- Custom exercises for ACDM v2.3 -->
+    <string name="exercise_cable_pallof_press_name">Cable Pallof Press</string>
+    <string name="exercise_cable_pallof_press_desc">Anti-rotation core exercise using cable machine at chest height.</string>
+    <string name="exercise_elliptical_trainer_name">Elliptical Trainer</string>
+    <string name="exercise_elliptical_trainer_desc">Low impact cardio machine for warmup and zone 2 aerobic conditioning.</string>
+    <string name="exercise_stationary_bike_name">Stationary Bike</string>
+    <string name="exercise_stationary_bike_desc">Stationary cycling bike for zone 2 cooldown cardio.</string>
+    <string name="exercise_dead_hang_name">Dead Hang</string>
+    <string name="exercise_dead_hang_desc">Passive dead hang on pull-up bar for spinal decompression.</string>
+
 </resources>
