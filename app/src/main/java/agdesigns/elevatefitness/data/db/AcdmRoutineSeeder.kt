@@ -1,6 +1,7 @@
 package agdesigns.elevatefitness.data.db
 
 import agdesigns.elevatefitness.data.PreferenceRepository
+import agdesigns.elevatefitness.data.dataStore
 import agdesigns.elevatefitness.data.db.entity.Exercise
 import agdesigns.elevatefitness.data.db.entity.ProgramExercise
 import agdesigns.elevatefitness.data.db.entity.WorkoutPlan
@@ -252,7 +253,7 @@ object AcdmRoutineSeeder {
         // If context provided, set as current active plan if no plan is currently chosen
         if (context != null) {
             try {
-                val pref = PreferenceRepository(context)
+                val pref = PreferenceRepository(context.dataStore, context)
                 pref.setCurrentPlanIfNone(planId, overrideValue = false)
             } catch (e: Exception) {
                 Log.w(TAG, "Could not set default plan in preferences", e)
