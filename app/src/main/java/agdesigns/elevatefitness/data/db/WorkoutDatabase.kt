@@ -132,6 +132,9 @@ abstract class WorkoutDatabase: RoomDatabase() {
                 } else {
                     migrator.migrateExerciseData(database)
                 }
+
+                // Auto-seed Oleksiy's ACDM v2.3 routines if not already present
+                AcdmRoutineSeeder.seedAcdmRoutinesIfMissing(database, context)
             }
         }
     }

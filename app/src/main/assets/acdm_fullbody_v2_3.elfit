@@ -1,0 +1,429 @@
+{
+  "version": 1,
+  "planName": "[AI] ACDM Full Body (Олексій v2.3)",
+  "programs": [
+    {
+      "name": "[AI] ACDM Full Body A — Базовий v2.3",
+      "orderInWorkoutPlan": 0,
+      "exercises": [
+        {
+          "nameResKey": "exercise_lat_pulldown_name",
+          "localizedName": "Lat pulldown",
+          "reps": [
+            12,
+            12,
+            12
+          ],
+          "rest": [
+            90,
+            90,
+            90
+          ],
+          "note": "Вага: 30.0 кг. Строго паралельний хват. Лікті тягнути до кишень.",
+          "variationResKey": "exercise_variation_lat_pulldown_vbar",
+          "orderInProgram": 0,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_dumbbell_bench_press_name",
+          "localizedName": "Dumbbell bench press",
+          "reps": [
+            12,
+            12,
+            12
+          ],
+          "rest": [
+            90,
+            90,
+            90
+          ],
+          "note": "Вага: 12.5 кг (3×10–12). Кут 30°, нейтральний хват, лікті під ~45° до тіла. Якщо RPE >= 9 — повернутися до 10 кг.",
+          "variationResKey": "exercise_variation_dumbbell_incline",
+          "orderInProgram": 1,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_cable_row_name",
+          "localizedName": "Cable row",
+          "reps": [
+            12,
+            12,
+            12
+          ],
+          "rest": [
+            90,
+            90,
+            90
+          ],
+          "note": "Вага: 50.0 кг. Паралельна рукоятка (V-хват), пауза лопаток ззаду на 1 сек (RPE 7.5).",
+          "variationResKey": "",
+          "orderInProgram": 2,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_leg_press_name",
+          "localizedName": "Leg press",
+          "reps": [
+            12,
+            12,
+            12
+          ],
+          "rest": [
+            120,
+            120,
+            120
+          ],
+          "note": "Вага: 45 кг × 12, потім 50 кг 2×12. Стопи у верхній третині платформи на ширині плечей, таз не відривати.",
+          "variationResKey": "",
+          "orderInProgram": 3,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_machine_calf_raises_name",
+          "localizedName": "Machine calf raises",
+          "reps": [
+            15,
+            15
+          ],
+          "rest": [
+            60,
+            60
+          ],
+          "note": "Вага: 10.0 кг (2×15). Повна амплітуда, розтягнення внизу, пауза вгорі 1 сек.",
+          "variationResKey": "",
+          "orderInProgram": 4,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_cable_face_pull_name",
+          "localizedName": "Cable face pull",
+          "reps": [
+            15,
+            15
+          ],
+          "rest": [
+            90,
+            90
+          ],
+          "note": "Вага: 10.0 кг (2×15). Канат розводити до рівня скронь, великі пальці назад. Фіксовані 10 кг без автопідвищення!",
+          "variationResKey": "",
+          "orderInProgram": 5,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_dumbbell_curl_name",
+          "localizedName": "Dumbbell curl",
+          "reps": [
+            12,
+            12,
+            12
+          ],
+          "rest": [
+            90,
+            90,
+            90
+          ],
+          "note": "Вага: 7.5 кг (3×12). Нейтральний хват (молоток), опускання 2 секунди, повний захист ліктів.",
+          "variationResKey": "exercise_variation_alternating",
+          "orderInProgram": 6,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_hyperextensions_name",
+          "localizedName": "Hyperextensions",
+          "reps": [
+            12,
+            12
+          ],
+          "rest": [
+            90,
+            90
+          ],
+          "note": "Власна вага (2×12). На GHD, згинання в кульшових, без перерозгинання попереку.",
+          "variationResKey": "",
+          "orderInProgram": 7,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "",
+          "localizedName": "Cable Pallof Press",
+          "reps": [
+            12,
+            12
+          ],
+          "rest": [
+            75,
+            75
+          ],
+          "note": "Вага: 20.0 кг (2×12). Блок на рівні грудей, стабілізація кору, видих на зусиллі без затримки дихання.",
+          "variationResKey": "",
+          "orderInProgram": 8,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        }
+      ]
+    },
+    {
+      "name": "[AI] ACDM Full Body B — Плечі + Руки + Памп v2.3",
+      "orderInWorkoutPlan": 1,
+      "exercises": [
+        {
+          "nameResKey": "exercise_dumbbell_bench_press_name",
+          "localizedName": "Dumbbell bench press",
+          "reps": [
+            12,
+            12,
+            12
+          ],
+          "rest": [
+            90,
+            90,
+            90
+          ],
+          "note": "Вага: 10.0 кг (3×12). Кут 30°, нейтральний хват (долоні одна до одної), лікті ~45° до корпусу.",
+          "variationResKey": "exercise_variation_dumbbell_incline",
+          "orderInProgram": 0,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_machine_fly_name",
+          "localizedName": "Machine fly",
+          "reps": [
+            12,
+            12,
+            12
+          ],
+          "rest": [
+            90,
+            90,
+            90
+          ],
+          "note": "Вага: 30.0 кг (3×12). Плавне розведення, відчуття натягу грудних м\"язів, лікті зафіксовані, без болю в дельті.",
+          "variationResKey": "",
+          "orderInProgram": 1,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_lat_pulldown_name",
+          "localizedName": "Lat pulldown",
+          "reps": [
+            12,
+            12,
+            12
+          ],
+          "rest": [
+            90,
+            90,
+            90
+          ],
+          "note": "Вага: 30.0 кг (3×12). Паралельний хват для підтримки ліктів.",
+          "variationResKey": "exercise_variation_lat_pulldown_vbar",
+          "orderInProgram": 2,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_machine_leg_curl_name",
+          "localizedName": "Machine leg curl",
+          "reps": [
+            12,
+            12,
+            12
+          ],
+          "rest": [
+            90,
+            90,
+            90
+          ],
+          "note": "Вага: 30.0 кг (3×12). Біцепс стегна, плавний підконтрольний рух.",
+          "variationResKey": "",
+          "orderInProgram": 3,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_machine_leg_extension_name",
+          "localizedName": "Machine leg extension",
+          "reps": [
+            12,
+            12
+          ],
+          "rest": [
+            90,
+            90
+          ],
+          "note": "Вага: 20 кг × 12, потім 30 кг × 12. Плавно, без ривків, пауза вгорі 1 сек, захист колін.",
+          "variationResKey": "",
+          "orderInProgram": 4,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_cable_side_raise_name",
+          "localizedName": "Cable side raise",
+          "reps": [
+            12
+          ],
+          "rest": [
+            90
+          ],
+          "note": "Вага: 2.5 кг (1×12–15). Ліва рука ПЕРШОЮ! Кут 70–75° у площині лопатки.",
+          "variationResKey": "",
+          "orderInProgram": 5,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_cable_pushdown_name",
+          "localizedName": "Cable pushdown",
+          "reps": [
+            12,
+            12,
+            12
+          ],
+          "rest": [
+            120,
+            120,
+            120
+          ],
+          "note": "Вага: 15.0 кг (3×12). Канат розводити внизу, лікті притиснуті до боків.",
+          "variationResKey": "exercise_variation_rope",
+          "orderInProgram": 6,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        },
+        {
+          "nameResKey": "exercise_knee_raises_name",
+          "localizedName": "Knee raises",
+          "reps": [
+            12,
+            12
+          ],
+          "rest": [
+            75,
+            75
+          ],
+          "note": "Власна вага (2×12–15). В упорі на ліктях (Captain\"s Chair), підкручувати таз до грудей.",
+          "variationResKey": "",
+          "orderInProgram": 7,
+          "overriddenDurationBased": false,
+          "setTypes": [
+            "NORMAL",
+            "NORMAL"
+          ],
+          "supersetExerciseNameResKey": null,
+          "supersetExerciseName": null
+        }
+      ]
+    }
+  ],
+  "missingExercises": [
+    {
+      "name": "Cable Pallof Press",
+      "equipment": "CABLES",
+      "primaryMuscle": "ABS",
+      "secondaryMuscles": [],
+      "difficulty": "BEGINNER",
+      "isDurationBased": false
+    }
+  ]
+}
